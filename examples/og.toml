@@ -1,0 +1,29 @@
+# Example config. Every key is optional; paths are relative to this file.
+content_dir = "content"          # content/<lang>/<slug>.md
+output_dir = "out/og"            # covers land in out/og/<lang>/<slug>.png
+state_file = "out/og.state.json" # keep it out of your public folder
+lang_subdirs = true
+default_lang = "en"
+rtl_langs = ["ar", "he", "fa", "ur"]
+brand = "Acme Notes"
+footer = "acme.example"
+
+[labels]
+default = "Blog"
+en = "Field notes"
+ar = "ملاحظات"
+
+[fonts]
+# Fonts are not bundled. Use any TTF/OTF you are licensed to use.
+# Debian/Ubuntu: apt install fonts-dejavu-core fonts-noto-core
+bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+regular = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+rtl_bold = "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf"
+rtl_regular = "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf"
+
+[theme]
+background = "#0D0F14"
+ink = "#FFFFFF"
+muted = "#A0A6B4"
+accent = "#2438FF"
+glow = "#1E2CBE"

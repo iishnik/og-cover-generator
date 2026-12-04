@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Fonts and RTL shaping libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-noto-core libfribidi0
+      - run: pip install -e ".[test]"
+      - run: python -c "from PIL import features; print('raqm:', features.check('raqm'))"
+      - run: pytest -q
+      - name: Render the example covers
+        run: ogcover -c examples/og.toml -v
