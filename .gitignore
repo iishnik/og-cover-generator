@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# Generated covers and incremental state (examples write here)
+out/
+*.state.json
+
+# Fonts are never committed: point to them in the config instead
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+
+# Local config and secrets
+og.local.toml
+.env
+config.json
+
+# OS
+.DS_Store
